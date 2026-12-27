@@ -1,0 +1,60 @@
+DIALSTS v0.9.1 - the original DOS STS on Windows, with eight Telnet lines
+=========================================================================
+By Marc (Dialsoft) and Claude (Anthropic AI). Free software.
+
+One program, nothing else to install. The full manual is
+DIALSTS-Manual.pdf (Help > Manual in the program).
+
+What you need
+  Windows 7 or later, and your own copy of STS12UC.EXE, or the ZIP file that
+  holds it. STS, the Synergy Teleconferencing System, is by Lightspeed
+  Electronics (1989-1994) and is not included.
+
+Setup
+  Run DIALSTS-vX.Y.Z-Setup.exe. Or unpack the ZIP into a folder of its own;
+  the PORTABLE.TXT in it makes DIALSTS keep everything in that folder.
+
+Use
+  1. Open DIALSTS. It takes STS from your Downloads folder or desktop when it
+     is there, and otherwise asks for it. This is needed once.
+  2. The first start also sets up the ports of STS. After a few seconds
+     the window says "STS is running".
+  3. Windows may ask whether DIALSTS may use the network. Allow it, or nobody
+     can call from outside this PC.
+  4. Call port 50000 with a Telnet program. Each caller gets the next free
+     line, A to H.
+  5. For callers from the internet, forward TCP port 50000 in your router to
+     this PC.
+
+Good to know
+  - Close the window to shut STS down properly. STS writes most of its data
+    only then. DIALSTS also saves the whole station every 5 minutes and
+    goes on from there after a power cut.
+  - Telnet is not encrypted, as STS never was. Do not let callers use a
+    password that they use elsewhere.
+  - Every station needs its own station number to link with others. It is
+    fixed inside each copy of STS; DIALSTS does not change it.
+  - This is a test version: tested with the original STS and eight callers,
+    but not yet on many PCs.
+
+Files
+  Program    DIALSTS.EXE, DIALSTS-Manual.pdf, README.TXT, DIALSTS.RLN
+  Your data  %LOCALAPPDATA%\DIALSTS (Help > Data folder opens it)
+    DATA\        STS and its files
+    DIALSTS.INI  the settings
+    DIALSTS.LOG  calls and events
+    STATION.SAV  the latest save, while STS runs
+  Uninstalling leaves your data where it is.
+
+Sources
+  - Intel 80286 and 80386 Programmer's Reference Manuals (the processor)
+  - IBM PC/AT Technical Reference; Ralf Brown's Interrupt List (BIOS and DOS)
+  - Lotus/Intel/Microsoft Expanded Memory Specification 4.0
+  - Philips SCC2698B and National PC16550D data sheets (the serial ports)
+  - Lightspeed's own logic equations for the card, supplied by Marc
+  - Hayes Smartmodem 2400 User's Guide; RFC 854, 857 and 858 (Telnet)
+  - PKWARE APPNOTE.TXT and RFC 1951 (ZIP files)
+
+Credits
+  By Marc (Dialsoft) and Claude (Anthropic AI).
+  Idea, card files and direction by Marc; code, tests and research by Claude.
